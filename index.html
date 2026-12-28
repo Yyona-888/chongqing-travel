@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>重庆 · 山城行旅 | 8D魔幻山城文旅指南</title>
+  <meta name="description" content="重庆城市旅游网站：洪崖洞夜景、长江索道、李子坝穿楼、九宫格火锅与山城攻略，一站式了解重庆景点、美食、图库与行程。">
+  <meta name="keywords" content="重庆,山城,洪崖洞,长江索道,重庆火锅,旅游攻略">
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100'><text y='.9em' font-size='90'>🌶️</text></svg>">
+</head>
+<body>
+
+  <!-- ========== 导航栏 ========== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark">渝</span>
+        <span>山城行旅<small>CHONGQING TRAVEL</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="active">首页</a>
+        <a href="attractions.html">热门景点</a>
+        <a href="food.html">重庆美食</a>
+        <a href="gallery.html">山城图库</a>
+        <a href="guide.html">游玩攻略</a>
+        <a href="guide.html#message" class="btn btn-primary nav-cta">留言交流</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========== 首屏轮播 ========== -->
+  <section class="hero">
+    <div class="hero-slides">
+      <div class="hero-slide active" style="background-image:url('images/hero-hongyadong.jpg')"></div>
+      <div class="hero-slide" style="background-image:url('images/hero-nanshan.jpg')"></div>
+      <div class="hero-slide" style="background-image:url('images/hero-cableway.jpg')"></div>
+    </div>
+    <div class="hero-mask"></div>
+
+    <div class="hero-inner">
+      <span class="hero-badge"><span class="dot"></span> 山水之城 · 美丽之地 · 中国重庆</span>
+      <h1 class="hero-title">一座立在<br><span class="accent">灯火与江雾</span>里的城市</h1>
+      <p class="hero-en">CHONGQING · THE 8D MOUNTAIN CITY</p>
+      <p class="hero-desc">长江与嘉陵江在此交汇，轻轨穿楼、索道过江、吊脚楼依山而建。这里有赛博朋克般的夜景，也有一锅沸腾的麻辣江湖。</p>
+      <div class="hero-actions">
+        <a href="attractions.html" class="btn btn-primary">探索热门景点 →</a>
+        <a href="guide.html" class="btn btn-ghost">查看游玩攻略</a>
+      </div>
+    </div>
+
+    <button class="hero-arrow hero-arrow--prev" aria-label="上一张">‹</button>
+    <button class="hero-arrow hero-arrow--next" aria-label="下一张">›</button>
+    <div class="hero-dots" id="heroDots"></div>
+    <span class="hero-scroll">SCROLL</span>
+  </section>
+
+  <!-- ========== 数据带 ========== -->
+  <section class="stats-band">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <div class="stat-num" data-count="3000" data-suffix="+">0</div>
+          <div class="stat-label">年建城历史</div>
+        </div>
+        <div class="stat-item reveal" data-delay="1">
+          <div class="stat-num" data-count="2">0</div>
+          <div class="stat-label">大江环抱 · 长江 / 嘉陵江</div>
+        </div>
+        <div class="stat-item reveal" data-delay="2">
+          <div class="stat-num" data-count="11" data-suffix="+">0</div>
+          <div class="stat-label">国家 5A 级旅游景区</div>
+        </div>
+        <div class="stat-item reveal" data-delay="3">
+          <div class="stat-num" data-count="38">0</div>
+          <div class="stat-label">个区县 · 幅员辽阔</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 山城简介 ========== -->
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-collage reveal">
+          <img src="images/spot-hongyadong.jpg" alt="重庆洪崖洞吊脚楼夜景">
+          <img src="images/gallery-sunset.jpg" alt="南山俯瞰重庆晚霞">
+          <div class="about-collage__float">
+            <b>8D</b>
+            <span>魔幻立体都市</span>
+          </div>
+        </div>
+        <div class="about-text reveal" data-delay="1">
+          <span class="eyebrow">ABOUT CHONGQING</span>
+          <h2 class="section-title">山城、江城、雾都，<br>都是重庆的名字</h2>
+          <p class="lead">重庆依山而建、凭水而兴，建筑层层叠叠，道路上天入地，导航在这里常常“失灵”，却也因此藏着最独特的城市浪漫。</p>
+          <p>白天，你可以乘长江索道横渡两江，看轻轨从居民楼中穿过，在千年磁器口的青石板路上寻一碗酸辣粉；夜晚，洪崖洞的灯火与南山的万家灯火次第亮起，整座城市变成立体的星河。</p>
+          <p>这里还是中国著名的“火锅之都”，牛油红汤翻滚着码头文化的豪爽。清晨一碗小面，深夜一顿火锅，重庆的热情都在味道里。</p>
+          <div class="about-features">
+            <div class="feature-pill">
+              <span class="ico">🌉</span>
+              <div><b>立体交通</b><span>索道 · 轻轨 · 立交 · 扶梯</span></div>
+            </div>
+            <div class="feature-pill">
+              <span class="ico">🏮</span>
+              <div><b>夜景名片</b><span>洪崖洞 · 南山 · 两江游</span></div>
+            </div>
+            <div class="feature-pill">
+              <span class="ico">🍲</span>
+              <div><b>麻辣美食</b><span>火锅 · 小面 · 江湖菜</span></div>
+            </div>
+            <div class="feature-pill">
+              <span class="ico">🏯</span>
+              <div><b>巴渝文化</b><span>吊脚楼 · 古镇 · 码头记忆</span></div>
+            </div>
+          </div>
+          <a href="guide.html" class="btn btn-dark">阅读完整出行攻略 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 热门景点预览 ========== -->
+  <section class="section spot-strip">
+    <div class="container">
+      <div class="strip-head">
+        <div class="section-head reveal" style="text-align:left">
+          <span class="eyebrow">TOP ATTRACTIONS</span>
+          <h2 class="section-title">必打卡景点 TOP 6</h2>
+          <p class="section-sub">从魔幻地标到千年古镇，点击卡片查看门票、交通与拍摄贴士。</p>
+        </div>
+        <a href="attractions.html" class="btn btn-outline reveal">全部景点 →</a>
+      </div>
+
+      <div class="grid-3">
+        <article class="media-card spot-card reveal" data-detail="hongyadong" data-cat="night landmark">
+          <div class="media-card__img" data-cat="夜景地标">
+            <img src="images/spot-hongyadong.jpg" alt="洪崖洞夜景">
+            <button class="fav-btn" data-id="hongyadong" aria-label="收藏洪崖洞">♡</button>
+          </div>
+          <div class="media-card__body">
+            <h3 class="media-card__title">洪崖洞 <span class="tag">免费</span></h3>
+            <p class="media-card__desc">11 层吊脚楼依山而建，入夜亮灯如《千与千寻》汤屋，与千厮门大桥同框最出片。</p>
+            <div class="media-card__meta"><span>⏱ 约 2 小时</span><span>🚇 小什字站</span></div>
+            <span class="media-card__more">查看详情 →</span>
+          </div>
+        </article>
+
+        <article class="media-card spot-card reveal" data-delay="1" data-detail="jiefangbei" data-cat="landmark">
+          <div class="media-card__img" data-cat="城市地标">
+            <img src="images/spot-jiefangbei.jpg" alt="解放碑夜景">
+            <button class="fav-btn" data-id="jiefangbei" aria-label="收藏解放碑">♡</button>
+          </div>
+          <div class="media-card__body">
+            <h3 class="media-card__title">解放碑 <span class="tag">免费</span></h3>
+            <p class="media-card__desc">抗战胜利纪功碑矗立在最繁华商圈中心，是重庆的城市心脏与跨年倒计时圣地。</p>
+            <div class="media-card__meta"><span>⏱ 约 1.5 小时</span><span>🚇 较场口站</span></div>
+            <span class="media-card__more">查看详情 →</span>
+          </div>
+        </article>
+
+        <article class="media-card spot-card reveal" data-delay="2" data-detail="cableway" data-cat="landmark experience">
+          <div class="media-card__img" data-cat="立体交通">
+            <img src="images/spot-cableway.jpg" alt="长江索道轿厢过江">
+            <button class="fav-btn" data-id="cableway" aria-label="收藏长江索道">♡</button>
+          </div>
+          <div class="media-card__body">
+            <h3 class="media-card__title">长江索道 <span class="tag tag--cyan">体验</span></h3>
+            <p class="media-card__desc">“万里长江第一条空中走廊”，轿厢横渡长江，俯瞰两江汇流与两岸天际线。</p>
+            <div class="media-card__meta"><span>🎫 单程约30元</span><span>⏱ 约 1 小时</span></div>
+            <span class="media-card__more">查看详情 →</span>
+          </div>
+        </article>
+
+        <article class="media-card spot-card reveal" data-detail="liziba" data-cat="landmark wanghong">
+          <div class="media-card__img" data-cat="网红打卡">
+            <img src="images/spot-liziba.jpg" alt="李子坝轻轨穿楼">
+            <button class="fav-btn" data-id="liziba" aria-label="收藏李子坝">♡</button>
+          </div>
+          <div class="media-card__body">
+            <h3 class="media-card__title">李子坝穿楼 <span class="tag">免费</span></h3>
+            <p class="media-card__desc">轻轨 2 号线列车从居民楼 6—8 层穿过，楼下观景平台可完整拍摄这一魔幻瞬间。</p>
+            <div class="media-card__meta"><span>⏱ 约 40 分钟</span><span>🚇 李子坝站</span></div>
+            <span class="media-card__more">查看详情 →</span>
+          </div>
+        </article>
+
+        <article class="media-card spot-card reveal" data-delay="1" data-detail="ciqikou" data-cat="oldtown culture">
+          <div class="media-card__img" data-cat="古镇人文">
+            <img src="images/spot-ciqikou.jpg" alt="磁器口古镇夜景">
+            <button class="fav-btn" data-id="ciqikou" aria-label="收藏磁器口">♡</button>
+          </div>
+          <div class="media-card__body">
+            <h3 class="media-card__title">磁器口古镇 <span class="tag">免费</span></h3>
+            <p class="media-card__desc">千年嘉陵江水码头，青石板、吊脚楼与陈麻花、毛血旺、酸辣粉的香气交织。</p>
+            <div class="media-card__meta"><span>⏱ 2—3 小时</span><span>🚇 磁器口站</span></div>
+            <span class="media-card__more">查看详情 →</span>
+          </div>
+        </article>
+
+        <article class="media-card spot-card reveal" data-delay="2" data-detail="nanshan" data-cat="night nature">
+          <div class="media-card__img" data-cat="夜景自然">
+            <img src="images/spot-nanshan.jpg" alt="南山一棵树俯瞰重庆夜景">
+            <button class="fav-btn" data-id="nanshan" aria-label="收藏南山一棵树">♡</button>
+          </div>
+          <div class="media-card__body">
+            <h3 class="media-card__title">南山一棵树 <span class="tag tag--gold">夜景</span></h3>
+            <p class="media-card__desc">俯瞰渝中半岛全景的制高点，日落与万家灯火交替时，山城夜景一览无余。</p>
+            <div class="media-card__meta"><span>🎫 约30元</span><span>⏱ 2 小时</span></div>
+            <span class="media-card__more">查看详情 →</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="text-center" style="margin-top:46px">
+        <a href="attractions.html" class="btn btn-primary">查看全部景点与分类筛选</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 美食横幅 ========== -->
+  <section class="section">
+    <div class="container">
+      <div class="food-banner reveal">
+        <img src="images/food-hotpot.jpg" alt="重庆九宫格火锅">
+        <div class="food-banner__mask"></div>
+        <div class="food-banner__content">
+          <span class="eyebrow eyebrow--light">CHONGQING FOOD</span>
+          <h2 class="section-title">没有什么烦恼，<br>是一顿火锅解决不了的</h2>
+          <p>牛油红汤、花椒飘香，毛肚七上八下、鸭肠打卷即食。除了火锅，还有小面、酸辣粉、毛血旺与数不尽的街头小吃。</p>
+          <div>
+            <a href="food.html" class="btn btn-primary">开启舌尖之旅 →</a>
+          </div>
+        </div>
+        <div class="food-banner__imgs">
+          <img src="images/food-xiaomian.jpg" alt="重庆豌杂小面">
+          <img src="images/food-suanlafen.jpg" alt="重庆酸辣粉">
+          <img src="images/food-maoxuewang.jpg" alt="磁器口毛血旺">
+          <img src="images/gallery-hotpot.jpg" alt="火锅配菜">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 游客评价 ========== -->
+  <section class="section" style="background:var(--paper-2)">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">TRAVELLER STORIES</span>
+        <h2 class="section-title">他们眼中的重庆</h2>
+        <p class="section-sub">以下为网站展示用的游客评价示例，记录山城给旅人们留下的瞬间。</p>
+      </div>
+      <div class="quote-grid">
+        <div class="quote-card reveal">
+          <div class="q-mark">“</div>
+          <div class="stars">★★★★★</div>
+          <p>晚上站在千厮门大桥上，洪崖洞的灯一层层亮起来，江面全是金色倒影，真的像走进了动画里。</p>
+          <div class="quote-user">
+            <span class="quote-avatar">林</span>
+            <div><b>林同学</b><span>来自长沙 · 三日游</span></div>
+          </div>
+        </div>
+        <div class="quote-card reveal" data-delay="1">
+          <div class="q-mark">“</div>
+          <div class="stars">★★★★★</div>
+          <p>白天坐索道过江、看李子坝穿楼，晚上涮九宫格，重庆的立体和热辣在别的城市很难复制。</p>
+          <div class="quote-user">
+            <span class="quote-avatar">陈</span>
+            <div><b>陈先生</b><span>来自广州 · 亲子游</span></div>
+          </div>
+        </div>
+        <div class="quote-card reveal" data-delay="2">
+          <div class="q-mark">“</div>
+          <div class="stars">★★★★☆</div>
+          <p>导航在重庆真的会迷路，但拐错的路口可能就是一家好吃的小面馆。建议穿舒服的鞋，慢慢走。</p>
+          <div class="quote-user">
+            <span class="quote-avatar">周</span>
+            <div><b>周小姐</b><span>来自杭州 · 独自旅行</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA ========== -->
+  <section class="section cta-band">
+    <div class="container reveal">
+      <h2>准备好出发了吗？</h2>
+      <p>查看为你整理的一日 / 两日 / 三日行程、交通贴士与常见问题，还能参加山城知识小测验。</p>
+      <div class="hero-actions" style="justify-content:center">
+        <a href="guide.html" class="btn btn-primary">获取行程攻略</a>
+        <a href="gallery.html" class="btn btn-ghost">浏览山城图库</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 页脚 ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html">
+            <span class="logo__mark">渝</span>
+            <span>山城行旅<small>CHONGQING TRAVEL</small></span>
+          </a>
+          <p class="footer-about">一个由学生制作的重庆城市文旅展示网站，汇集景点、美食、图库与实用攻略，仅供学习交流使用。</p>
+        </div>
+        <div>
+          <h5>快速导航</h5>
+          <div class="footer-links">
+            <a href="index.html">网站首页</a>
+            <a href="attractions.html">热门景点</a>
+            <a href="food.html">重庆美食</a>
+            <a href="gallery.html">山城图库</a>
+            <a href="guide.html">游玩攻略</a>
+          </div>
+        </div>
+        <div>
+          <h5>热门目的地</h5>
+          <div class="footer-links">
+            <a href="attractions.html">洪崖洞</a>
+            <a href="attractions.html">长江索道</a>
+            <a href="attractions.html">李子坝穿楼</a>
+            <a href="attractions.html">磁器口古镇</a>
+            <a href="attractions.html">南山一棵树</a>
+          </div>
+        </div>
+        <div>
+          <h5>温馨提示</h5>
+          <div class="footer-qr">
+            <span class="qr-box">🌶️</span>
+            <p>重庆多坡坎，建议穿舒适运动鞋；夏季注意防暑，夜景出行提前规划返程交通。</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © <span class="js-year">2026</span> 山城行旅 Chongqing Travel · 课程设计作品 · 图片来源于网络，版权归原作者所有
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="回到顶部">↑</button>
+  <div class="toast" id="toast"></div>
+
+  <!-- ========== 景点详情弹窗 ========== -->
+  <div class="modal-mask" id="detailModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button class="modal__close" data-modal-close aria-label="关闭">✕</button>
+      <div class="modal__hero">
+        <img src="images/spot-hongyadong.jpg" alt="景点大图">
+        <h3>景点名称</h3>
+      </div>
+      <div class="modal__body">
+        <div class="modal__tags"></div>
+        <p class="modal__long"></p>
+        <table class="info-table">
+          <tr><th>门票</th><td class="modal__ticket"></td></tr>
+          <tr><th>时间</th><td class="modal__time"></td></tr>
+          <tr><th>交通</th><td class="modal__traffic"></td></tr>
+          <tr><th>贴士</th><td class="modal__tips"></td></tr>
+        </table>
+        <button class="btn btn-primary" data-modal-close>我知道了</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

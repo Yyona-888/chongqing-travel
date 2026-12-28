@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>重庆美食 · 山城行旅</title>
+  <meta name="description" content="重庆美食攻略：九宫格火锅、豌杂小面、酸辣粉、磁器口毛血旺，辣度、来历、吃法与觅食街区推荐。">
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100'><text y='.9em' font-size='90'>🌶️</text></svg>">
+</head>
+<body>
+
+  <header class="navbar scrolled">
+    <div class="nav-inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark">渝</span>
+        <span>山城行旅<small>CHONGQING TRAVEL</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">首页</a>
+        <a href="attractions.html">热门景点</a>
+        <a href="food.html" class="active">重庆美食</a>
+        <a href="gallery.html">山城图库</a>
+        <a href="guide.html">游玩攻略</a>
+        <a href="guide.html#message" class="btn btn-primary nav-cta">留言交流</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero" style="background-image:url('images/food-hotpot.jpg')">
+    <div class="page-hero__inner">
+      <h1>舌尖上的重庆</h1>
+      <p>早上一碗小面，晚上一顿火锅，夜宵再来点江湖菜。重庆的性格，都藏在麻辣鲜香里。</p>
+      <div class="breadcrumb"><a href="index.html">首页</a><span>/</span>重庆美食</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- 今天吃什么 -->
+      <div class="food-picker reveal">
+        <span class="eyebrow eyebrow--light" style="justify-content:center">FOOD PICKER</span>
+        <h2 class="section-title" style="color:#fff">选择困难？让命运安排今天吃什么</h2>
+        <div class="picker-result">
+          <span class="picker-emoji" id="pickerEmoji">🍽️</span>
+          <span class="picker-name" id="pickerName">点击下方按钮开始</span>
+          <p class="picker-tip" id="pickerTip">从火锅、小面、酸辣粉到夜宵小吃，随机抽取一道重庆美味。</p>
+        </div>
+        <button class="btn btn-primary" id="pickFood">🎲 随机抽一道美食</button>
+      </div>
+
+      <!-- 筛选 -->
+      <div class="filter-bar reveal" data-filter-group data-target=".food-grid .food-card">
+        <button class="filter-btn active" data-filter="all">全部美食</button>
+        <button class="filter-btn" data-filter="hotpot">🍲 麻辣火锅</button>
+        <button class="filter-btn" data-filter="noodle">🍜 面食粉类</button>
+        <button class="filter-btn" data-filter="jianghu">🥘 江湖菜</button>
+      </div>
+
+      <div class="grid-3 food-grid">
+
+        <article class="media-card food-card reveal" data-detail="hotpot" data-cat="hotpot">
+          <div class="media-card__img" data-cat="麻辣火锅">
+            <img src="images/food-hotpot.jpg" alt="重庆九宫格火锅">
+          </div>
+          <div class="media-card__body">
+            <h3 class="media-card__title">九宫格火锅
+              <span class="spice" title="辣度五颗辣椒">
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+              </span>
+            </h3>
+            <p class="media-card__desc">牛油红汤厚重浓香，毛肚、鸭肠、黄喉、嫩牛肉是经典涮品，蒜泥香油碟是正宗搭配。</p>
+            <div class="media-card__meta"><span>💰 人均 80—150 元</span><span>⏱ 晚餐 / 夜宵</span></div>
+            <span class="media-card__more">查看来历与涮煮贴士 →</span>
+          </div>
+        </article>
+
+        <article class="media-card food-card reveal" data-delay="1" data-detail="xiaomian" data-cat="noodle">
+          <div class="media-card__img" data-cat="面食">
+            <img src="images/food-xiaomian.jpg" alt="重庆豌杂小面">
+          </div>
+          <div class="media-card__body">
+            <h3 class="media-card__title">豌杂小面
+              <span class="spice">
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+              </span>
+            </h3>
+            <p class="media-card__desc">碱水细面裹满红油与十几种调料，耙豌豆绵密、杂酱香浓，干溜拌匀最是入味。</p>
+            <div class="media-card__meta"><span>💰 人均 10—20 元</span><span>⏱ 早餐 / 午餐</span></div>
+            <span class="media-card__more">查看点单暗号 →</span>
+          </div>
+        </article>
+
+        <article class="media-card food-card reveal" data-delay="2" data-detail="suanlafen" data-cat="noodle snack">
+          <div class="media-card__img" data-cat="街头小吃">
+            <img src="images/food-suanlafen.jpg" alt="重庆酸辣粉">
+          </div>
+          <div class="media-card__body">
+            <h3 class="media-card__title">酸辣粉
+              <span class="spice">
+                <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+              </span>
+            </h3>
+            <p class="media-card__desc">Q 弹红薯粉配上酸辣红汤，黄豆酥脆、榨菜咸鲜，磁器口街头端着纸碗吃最有氛围。</p>
+            <div class="media-card__meta"><span>💰 人均 10—18 元</span><span>⏱ 全天小吃</span></div>
+            <span class="media-card__more">查看详情 →</span>
+          </div>
+        </article>
+
+        <article class="media-card food-card reveal" data-detail="maoxuewang" data-cat="jianghu">
+          <div class="media-card__img" data-cat="江湖菜">
+            <img src="images/food-maoxuewang.jpg" alt="磁器口毛血旺">
+          </div>
+          <div class="media-card__body">
+            <h3 class="media-card__title">磁器口毛血旺
+              <span class="spice">
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i>
+              </span>
+            </h3>
+            <p class="media-card__desc">发源于磁器口的江湖菜代表，鸭血、毛肚、黄喉、午餐肉同煮，最后淋上热油辣子，下饭神器。</p>
+            <div class="media-card__meta"><span>💰 人均 50—90 元</span><span>⏱ 午 / 晚餐</span></div>
+            <span class="media-card__more">查看详情 →</span>
+          </div>
+        </article>
+
+        <article class="media-card food-card reveal" data-delay="1" data-detail="hotpot" data-cat="hotpot">
+          <div class="media-card__img" data-cat="火锅配菜">
+            <img src="images/gallery-hotpot.jpg" alt="火锅丰富配菜">
+          </div>
+          <div class="media-card__body">
+            <h3 class="media-card__title">火锅涮菜指南
+              <span class="spice">
+                <i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i>
+              </span>
+            </h3>
+            <p class="media-card__desc">毛肚七上八下约 15 秒，鸭肠烫至卷曲，嫩牛肉、贡菜、酥肉、冰粉轮番上场，荤素搭配更过瘾。</p>
+            <div class="media-card__meta"><span>💡 配油碟解辣降温</span></div>
+            <span class="media-card__more">查看火锅讲究 →</span>
+          </div>
+        </article>
+
+        <article class="media-card food-card reveal" data-delay="2" data-detail="xiaomian" data-cat="noodle">
+          <div class="media-card__img" data-cat="面食">
+            <img src="images/food-xiaomian.jpg" alt="重庆小面特写" style="object-position:center 30%">
+          </div>
+          <div class="media-card__body">
+            <h3 class="media-card__title">小面点单暗号
+              <span class="spice">
+                <i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i>
+              </span>
+            </h3>
+            <p class="media-card__desc">“干溜”少汤拌匀吃，“提黄”面条偏硬有嚼劲，“多菜”加一份时令青菜，微辣也可以很香。</p>
+            <div class="media-card__meta"><span>💡 老面馆多在社区巷口</span></div>
+            <span class="media-card__more">查看详情 →</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- 觅食街区 -->
+      <div style="margin-top:84px">
+        <div class="section-head reveal">
+          <span class="eyebrow">FOOD STREETS</span>
+          <h2 class="section-title">四大觅食街区</h2>
+          <p class="section-sub">跟着本地人扎堆的方向走，总能找到合适的那一口。</p>
+        </div>
+        <div class="grid-4">
+          <div class="feature-pill reveal" style="flex-direction:column;align-items:flex-start;gap:10px;padding:26px">
+            <span class="ico">🏙️</span>
+            <b style="font-size:1.08rem">解放碑 · 八一路好吃街</b>
+            <span>游客友好，酸辣粉、小面、烤串、山城小汤圆一站集齐，适合边逛边吃。</span>
+          </div>
+          <div class="feature-pill reveal" data-delay="1" style="flex-direction:column;align-items:flex-start;gap:10px;padding:26px">
+            <span class="ico">🏮</span>
+            <b style="font-size:1.08rem">磁器口古镇</b>
+            <span>毛血旺、陈麻花、手工糍粑与酸辣粉，逛老街时安排一顿地道江湖菜。</span>
+          </div>
+          <div class="feature-pill reveal" data-delay="2" style="flex-direction:column;align-items:flex-start;gap:10px;padding:26px">
+            <span class="ico">🛍️</span>
+            <b style="font-size:1.08rem">观音桥商圈</b>
+            <span>江北热门商圈，火锅、江湖菜、奶茶与夜宵选择丰富，年轻人聚集。</span>
+          </div>
+          <div class="feature-pill reveal" data-delay="3" style="flex-direction:column;align-items:flex-start;gap:10px;padding:26px">
+            <span class="ico">🌃</span>
+            <b style="font-size:1.08rem">南山火锅一条街</b>
+            <span>吃完火锅看夜景，不少火锅店依山而建，夜景与麻辣同时在线。</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html">
+            <span class="logo__mark">渝</span>
+            <span>山城行旅<small>CHONGQING TRAVEL</small></span>
+          </a>
+          <p class="footer-about">学生课程设计作品，汇集重庆景点、美食、图库与攻略，仅供学习交流。</p>
+        </div>
+        <div>
+          <h5>快速导航</h5>
+          <div class="footer-links">
+            <a href="index.html">网站首页</a>
+            <a href="attractions.html">热门景点</a>
+            <a href="food.html">重庆美食</a>
+            <a href="gallery.html">山城图库</a>
+            <a href="guide.html">游玩攻略</a>
+          </div>
+        </div>
+        <div>
+          <h5>热门美食</h5>
+          <div class="footer-links">
+            <a href="food.html">九宫格火锅</a>
+            <a href="food.html">豌杂小面</a>
+            <a href="food.html">酸辣粉</a>
+            <a href="food.html">磁器口毛血旺</a>
+          </div>
+        </div>
+        <div>
+          <h5>解辣小贴士</h5>
+          <div class="footer-qr">
+            <span class="qr-box">🥛</span>
+            <p>辣到过瘾时，冰粉、酸梅汤、豆奶比冰水更解辣；肠胃敏感请量力而行。</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © <span class="js-year">2026</span> 山城行旅 Chongqing Travel · 课程设计作品 · 图片来源于网络，版权归原作者所有
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="回到顶部">↑</button>
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-mask" id="detailModal" role="dialog" aria-modal="true">
+    <div class="modal">
+      <button class="modal__close" data-modal-close aria-label="关闭">✕</button>
+      <div class="modal__hero">
+        <img src="images/food-hotpot.jpg" alt="美食大图">
+        <h3>名称</h3>
+      </div>
+      <div class="modal__body">
+        <div class="modal__tags"></div>
+        <p class="modal__long"></p>
+        <table class="info-table">
+          <tr><th>人均</th><td class="modal__ticket"></td></tr>
+          <tr><th>时段</th><td class="modal__time"></td></tr>
+          <tr><th>去处</th><td class="modal__traffic"></td></tr>
+          <tr><th>贴士</th><td class="modal__tips"></td></tr>
+        </table>
+        <button class="btn btn-primary" data-modal-close>看明白了</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

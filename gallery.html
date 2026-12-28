@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>山城图库 · 重庆行旅</title>
+  <meta name="description" content="重庆图片集：洪崖洞夜景、千厮门大桥、长江索道、李子坝穿楼、磁器口古镇与重庆美食高清图集，支持分类筛选与灯箱浏览。">
+  <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100'><text y='.9em' font-size='90'>🌶️</text></svg>">
+</head>
+<body>
+
+  <header class="navbar scrolled">
+    <div class="nav-inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark">渝</span>
+        <span>山城行旅<small>CHONGQING TRAVEL</small></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">首页</a>
+        <a href="attractions.html">热门景点</a>
+        <a href="food.html">重庆美食</a>
+        <a href="gallery.html" class="active">山城图库</a>
+        <a href="guide.html">游玩攻略</a>
+        <a href="guide.html#message" class="btn btn-primary nav-cta">留言交流</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="page-hero" style="background-image:url('images/hero-nanshan.jpg')">
+    <div class="page-hero__inner">
+      <h1>山城图库</h1>
+      <p>灯火、江桥、索道、老街与麻辣烟火——点击任意图片可放大浏览，支持左右切换与键盘方向键。</p>
+      <div class="breadcrumb"><a href="index.html">首页</a><span>/</span>山城图库</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="filter-bar reveal" data-filter-group data-target=".gallery-masonry .gallery-item">
+        <button class="filter-btn active" data-filter="all">全部图片</button>
+        <button class="filter-btn" data-filter="night">🌃 夜景灯火</button>
+        <button class="filter-btn" data-filter="landmark">🚠 城市地标</button>
+        <button class="filter-btn" data-filter="culture">🏮 古镇人文</button>
+        <button class="filter-btn" data-filter="food">🍲 麻辣美食</button>
+      </div>
+
+      <div class="gallery-masonry">
+
+        <figure class="gallery-item reveal" data-cat="night landmark">
+          <img src="images/spot-hongyadong.jpg" alt="洪崖洞与千厮门大桥夜景" loading="lazy">
+          <figcaption class="gallery-item__cap"><b>洪崖洞之夜</b><span>灯火层叠，江影流金</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-delay="1" data-cat="night">
+          <img src="images/gallery-bridge.jpg" alt="千厮门大桥红色桥身夜景" loading="lazy">
+          <figcaption class="gallery-item__cap"><b>千厮门嘉陵江大桥</b><span>红色桥身横跨江面</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-delay="2" data-cat="night landmark">
+          <img src="images/gallery-jiefangbei.jpg" alt="解放碑蓝调时刻" loading="lazy">
+          <figcaption class="gallery-item__cap"><b>解放碑蓝调时刻</b><span>商圈霓虹初上</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-cat="night">
+          <img src="images/gallery-interchange.jpg" alt="黄桷湾立交夜景" loading="lazy">
+          <figcaption class="gallery-item__cap"><b>黄桷湾立交</b><span>层层匝道如城市脉络</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-delay="1" data-cat="night nature">
+          <img src="images/gallery-sunset.jpg" alt="南山晚霞中的重庆天际线" loading="lazy">
+          <figcaption class="gallery-item__cap"><b>南山晚霞</b><span>日落之后，灯火渐次亮起</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-delay="2" data-cat="night nature">
+          <img src="images/spot-nanshan.jpg" alt="南山一棵树俯瞰渝中半岛" loading="lazy">
+          <figcaption class="gallery-item__cap"><b>渝中半岛全景</b><span>两江环抱的立体夜景</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-cat="landmark">
+          <img src="images/spot-cableway.jpg" alt="长江索道轿厢" loading="lazy">
+          <figcaption class="gallery-item__cap"><b>长江索道</b><span>空中横渡长江</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-delay="1" data-cat="landmark">
+          <img src="images/spot-liziba.jpg" alt="李子坝轻轨穿楼航拍" loading="lazy">
+          <figcaption class="gallery-item__cap"><b>李子坝穿楼</b><span>列车从居民楼中驶过</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-delay="2" data-cat="landmark">
+          <img src="images/gallery-liziba.jpg" alt="李子坝轻轨近景" loading="lazy">
+          <figcaption class="gallery-item__cap"><b>轻轨 2 号线</b><span>山城立体交通日常</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-cat="culture">
+          <img src="images/spot-ciqikou.jpg" alt="磁器口古镇夜色" loading="lazy">
+          <figcaption class="gallery-item__cap"><b>磁器口后街</b><span>雨后青石板与红灯笼</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-delay="1" data-cat="culture">
+          <img src="images/gallery-ciqikou.jpg" alt="磁器口古镇灯笼" loading="lazy">
+          <figcaption class="gallery-item__cap"><b>古镇灯笼</b><span>巴渝老街的烟火气</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-delay="2" data-cat="food">
+          <img src="images/food-hotpot.jpg" alt="九宫格火锅" loading="lazy">
+          <figcaption class="gallery-item__cap"><b>九宫格火锅</b><span>牛油红汤，麻辣鲜香</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-cat="food">
+          <img src="images/food-xiaomian.jpg" alt="豌杂小面" loading="lazy">
+          <figcaption class="gallery-item__cap"><b>豌杂小面</b><span>重庆人的早餐信仰</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-delay="1" data-cat="food">
+          <img src="images/food-suanlafen.jpg" alt="重庆酸辣粉" loading="lazy">
+          <figcaption class="gallery-item__cap"><b>酸辣粉</b><span>Q 弹爽滑，酸辣开胃</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-delay="2" data-cat="food culture">
+          <img src="images/food-maoxuewang.jpg" alt="磁器口毛血旺" loading="lazy">
+          <figcaption class="gallery-item__cap"><b>磁器口毛血旺</b><span>江湖菜代表，热油激香</span></figcaption>
+        </figure>
+
+        <figure class="gallery-item reveal" data-cat="food">
+          <img src="images/gallery-hotpot.jpg" alt="火锅与配菜" loading="lazy">
+          <figcaption class="gallery-item__cap"><b>火锅配菜</b><span>毛肚鸭肠，荤素满桌</span></figcaption>
+        </figure>
+
+      </div>
+
+      <div class="text-center reveal" style="margin-top:50px">
+        <a href="guide.html" class="btn btn-dark">看完图，规划我的行程 →</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="logo" href="index.html">
+            <span class="logo__mark">渝</span>
+            <span>山城行旅<small>CHONGQING TRAVEL</small></span>
+          </a>
+          <p class="footer-about">学生课程设计作品，汇集重庆景点、美食、图库与攻略，仅供学习交流。</p>
+        </div>
+        <div>
+          <h5>快速导航</h5>
+          <div class="footer-links">
+            <a href="index.html">网站首页</a>
+            <a href="attractions.html">热门景点</a>
+            <a href="food.html">重庆美食</a>
+            <a href="gallery.html">山城图库</a>
+            <a href="guide.html">游玩攻略</a>
+          </div>
+        </div>
+        <div>
+          <h5>热门目的地</h5>
+          <div class="footer-links">
+            <a href="attractions.html">洪崖洞</a>
+            <a href="attractions.html">长江索道</a>
+            <a href="attractions.html">李子坝穿楼</a>
+            <a href="attractions.html">磁器口古镇</a>
+          </div>
+        </div>
+        <div>
+          <h5>图片说明</h5>
+          <div class="footer-qr">
+            <span class="qr-box">📷</span>
+            <p>本站图片来源于网络搜索，仅用于课程学习与非商业展示，版权归原作者所有。</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © <span class="js-year">2026</span> 山城行旅 Chongqing Travel · 课程设计作品
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="回到顶部">↑</button>
+
+  <!-- 灯箱 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lightbox__btn lightbox__close" aria-label="关闭">✕</button>
+    <button class="lightbox__btn lightbox__prev" aria-label="上一张">‹</button>
+    <img src="images/spot-hongyadong.jpg" alt="图库大图">
+    <button class="lightbox__btn lightbox__next" aria-label="下一张">›</button>
+    <div class="lightbox__cap"></div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

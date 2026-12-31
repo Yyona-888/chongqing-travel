@@ -23,6 +23,7 @@
     initFoodPicker();
     initQuiz();
     initMessageBoard();
+    initLizibaTrain();
     setYear();
   });
 
@@ -728,5 +729,75 @@
     });
 
     render();
+  }
+
+  /* ---------- 李子坝轻轨穿楼动画板块 ---------- */
+  function initLizibaTrain() {
+    var scene = document.getElementById("lzScene");
+    if (!scene) return;
+
+    // 生成楼体窗户（固定规则点亮部分窗户，避免每次渲染闪烁变化）
+    $all(".lz-windows", scene).forEach(function (box) {
+      var rows = parseInt(box.getAttribute("data-rows"), 10) || 4;
+      var cols = parseInt(box.getAttribute("data-cols"), 10) || 7;
+      var html = "";
+      for (var r = 0; r < rows; r++) {
+        for (var c = 0; c < cols; c++) {
+          var lit = ((r * 7 + c * 3) % 6 === 0) ? ' class="is-lit"' : "";
+          html += "<i" + lit + "></i>";
+        }
+      }
+      box.innerHTML = html;
+    });
+
+    // 生成观景平台人群剪影
+    var crowd = document.getElementById("lzCrowd");
+    if (crowd) {
+      var colors = ["#2f6fed", "#e0556b", "#1f9d63", "#f0a330", "#7a5af0",
+                    "#2bb3c0", "#e07b39", "#4b5563", "#d946ef", "#0ea5e9", "#ef4444"];
+      var people = "";
+      for (var i = 0; i < 11; i++) {
+        var phone = (i % 3 === 1) ? " is-phone" : "";
+        people += '<i class="lz-person' + phone + '" style="--c:' +
+                  colors[i % colors.length] + '"><b></b></i>';
+      }
+      crowd.innerHTML = people;
+    }
+
+    // 播放 / 暂停
+    var playBtn = document.getElementById("lzPlay");
+    if (playBtn) {
+      playBtn.addEventListener("click", function () {
+        var paused = scene.classList.toggle("is-paused");
+        playBtn.textContent = paused ? "▶ 播放动画" : "⏸ 暂停动画";
+      });
+    }
+
+    // 拍照打卡：闪光 + 本地计数
+    var photoBtn = document.getElementById("lzPhoto");
+    var flash = document.getElementById("lzFlash");
+    var countEl = document.getElementById("lzCount");
+    var STORE_KEY = "cq_liziba_photos";
+    var count = 0;
+    try { count = parseInt(localStorage.getItem(STORE_KEY), 10) || 0; } catch (e) {}
+
+    function renderCount() {
+      if (countEl) countEl.textContent = "我的打卡：" + count + " 次";
+    }
+    renderCount();
+
+    if (photoBtn) {
+      photoBtn.addEventListener("click", function () {
+        count += 1;
+        try { localStorage.setItem(STORE_KEY, String(count)); } catch (e) {}
+        renderCount();
+        if (flash) {
+          flash.classList.remove("fire");
+          void flash.offsetWidth; // 重置闪光动画
+          flash.classList.add("fire");
+        }
+        toast("咔嚓！已记录第 " + count + " 次李子坝打卡 📸");
+      });
+    }
   }
 })();

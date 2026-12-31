@@ -221,6 +221,84 @@
     </div>
   </section>
 
+  <!-- ========== 轻轨穿楼动画板块（李子坝） ========== -->
+  <section class="section liziba-section" id="liziba">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">LIZIBA MONORAIL</span>
+        <h2 class="section-title">轻轨穿楼 · 李子坝奇观</h2>
+        <p class="section-sub">轨道交通 2 号线列车从居民楼中部穿行而过，是重庆最具代表性的立体交通打卡点。下面用 CSS 动画还原“楼吃轻轨”的魔幻瞬间，可以暂停，也可以拍照打卡。</p>
+      </div>
+
+      <div class="lz-card reveal">
+        <div class="lz-scene" id="lzScene">
+          <div class="lz-sky">
+            <span class="lz-sun"></span>
+            <span class="lz-cloud lz-cloud--1"></span>
+            <span class="lz-cloud lz-cloud--2"></span>
+          </div>
+          <div class="lz-hill lz-hill--back"></div>
+          <div class="lz-hill lz-hill--front"></div>
+
+          <div class="lz-beam"></div>
+          <span class="lz-pier lz-pier--1"></span>
+          <span class="lz-pier lz-pier--2"></span>
+
+          <div class="lz-building">
+            <div class="lz-windows lz-windows--top" data-rows="5" data-cols="7"></div>
+            <span class="lz-sign">李子坝站<small>LIZIBA STATION</small></span>
+            <div class="lz-gap"><span class="lz-gap-rail"></span></div>
+            <div class="lz-windows lz-windows--bottom" data-rows="3" data-cols="7"></div>
+          </div>
+
+          <div class="lz-train" id="lzTrain" aria-label="穿楼的轻轨列车">
+            <div class="lz-train__body">
+              <span class="lz-train__stripe"></span>
+              <span class="lz-train__wins">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </span>
+              <span class="lz-train__face"><i></i></span>
+            </div>
+          </div>
+
+          <div class="lz-deck">
+            <span class="lz-deck__rail"></span>
+            <div class="lz-crowd" id="lzCrowd"></div>
+          </div>
+
+          <div class="lz-flash" id="lzFlash"></div>
+          <div class="lz-badge">🚇 轨道 2 号线 · 列车穿楼</div>
+        </div>
+
+        <div class="lz-controls">
+          <button class="btn btn-primary" id="lzPlay" type="button">⏸ 暂停动画</button>
+          <button class="btn btn-outline" id="lzPhoto" type="button">📷 拍照打卡</button>
+          <span class="lz-count" id="lzCount">我的打卡：0 次</span>
+          <span class="lz-tip">观景平台免费开放，列车约几分钟一班，拍照建议使用连拍。</span>
+        </div>
+      </div>
+
+      <div class="lz-photos reveal">
+        <figure>
+          <img src="images/liziba-through.jpg" alt="轻轨列车正从李子坝居民楼中部穿过" loading="lazy">
+          <figcaption>列车穿楼而过</figcaption>
+        </figure>
+        <figure>
+          <img src="images/liziba-station.jpg" alt="李子坝站黄色站楼与进站列车" loading="lazy">
+          <figcaption>李子坝站外观</figcaption>
+        </figure>
+        <figure>
+          <img src="images/liziba-sunset.jpg" alt="日落时分列车驶过李子坝高架轨道" loading="lazy">
+          <figcaption>逆光下的高架轨道</figcaption>
+        </figure>
+        <figure>
+          <img src="images/liziba-aerial.jpg" alt="航拍李子坝观景平台与围观打卡的人群" loading="lazy">
+          <figcaption>楼下观景平台</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- ========== 热门景点预览 ========== -->
   <section class="section spot-strip">
     <div class="container">

@@ -869,3 +869,228 @@ textarea.form-control { resize: vertical; min-height: 120px; }
   .cq-player { left: 14px; bottom: 14px; }
   .cq-player.expanded .cq-meta { max-width: 110px; }
 }
+
+/* ============================================================
+   李子坝轻轨穿楼动画板块（仅首页新增）
+   ============================================================ */
+.liziba-section { background: linear-gradient(180deg, #f3f9fc 0%, #eaf3f6 100%); }
+
+.lz-card {
+  border-radius: 20px; overflow: hidden; background: #fff;
+  box-shadow: 0 24px 60px rgba(31, 74, 99, .16);
+  border: 1px solid rgba(31, 74, 99, .08);
+}
+.lz-scene {
+  --rail-y: 58%;
+  --gap-h: 60px;
+  --rail-off: 17px; /* 轨面相对轨道层中心的向下偏移 */
+  position: relative; height: clamp(330px, 44vw, 470px);
+  overflow: hidden;
+  background: linear-gradient(180deg, #a9dcf3 0%, #d6eef8 52%, #e9f5ec 100%);
+}
+
+/* 天空 */
+.lz-sun {
+  position: absolute; top: 8%; right: 9%; width: 58px; height: 58px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff6d8, #ffd76a);
+  box-shadow: 0 0 46px rgba(255, 214, 106, .8);
+}
+.lz-cloud {
+  position: absolute; height: 24px; width: 84px; border-radius: 999px;
+  background: rgba(255, 255, 255, .9); animation: lzCloud linear infinite;
+}
+.lz-cloud::before, .lz-cloud::after {
+  content: ""; position: absolute; background: inherit; border-radius: 50%;
+}
+.lz-cloud::before { width: 34px; height: 34px; top: -15px; left: 14px; }
+.lz-cloud::after  { width: 24px; height: 24px; top: -9px; right: 14px; }
+.lz-cloud--1 { top: 15%; animation-duration: 46s; }
+.lz-cloud--2 { top: 27%; transform: scale(.7); animation-duration: 60s; animation-delay: -22s; }
+@keyframes lzCloud { from { left: -18%; } to { left: 112%; } }
+
+/* 远山 */
+.lz-hill { position: absolute; left: -6%; right: -6%; bottom: 54px; border-radius: 50% 50% 0 0; z-index: 1; }
+.lz-hill--back  { height: 150px; background: #a7d2c3; opacity: .75; }
+.lz-hill--front { height: 104px; background: #82bba6; opacity: .9; }
+
+/* 轨道梁与桥墩 */
+.lz-beam {
+  position: absolute; left: 0; right: 0;
+  top: calc(var(--rail-y) + var(--rail-off));
+  height: 5px; z-index: 3;
+  background: linear-gradient(180deg, #98a2ad, #565f6b);
+  box-shadow: 0 3px 6px rgba(30, 40, 55, .25);
+}
+.lz-pier {
+  position: absolute; width: 14px; z-index: 2;
+  top: calc(var(--rail-y) + var(--rail-off) + 5px); bottom: 54px;
+  background: linear-gradient(90deg, #a7b0ba, #6b7480);
+}
+.lz-pier--1 { left: 15%; }
+.lz-pier--2 { right: 15%; }
+
+/* 居民楼 */
+.lz-building {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  top: 8%; bottom: 16%; width: clamp(236px, 32%, 352px); z-index: 4;
+  border-radius: 12px 12px 4px 4px;
+  background: linear-gradient(90deg, #d3a878 0%, #eccfa5 12%, #e7c494 86%, #c99863 100%);
+  box-shadow: 0 26px 44px rgba(40, 50, 70, .3), inset 0 0 0 1px rgba(120, 80, 40, .18);
+}
+.lz-windows {
+  position: absolute; left: 0; right: 0; display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: clamp(6px, .9vw, 11px) clamp(7px, 1.1vw, 13px);
+  padding: 14px 16px; align-content: start;
+}
+.lz-windows--top {
+  top: 0; bottom: calc(var(--rail-y) + var(--gap-h) / 2);
+  padding-top: 46px;
+}
+.lz-windows--bottom { top: calc(var(--rail-y) + var(--gap-h) / 2); bottom: 0; }
+.lz-windows i {
+  aspect-ratio: 1 / 1.05; border-radius: 2px;
+  background: linear-gradient(160deg, #8299aa, #51687a);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16);
+}
+.lz-windows i.is-lit {
+  background: linear-gradient(160deg, #ffe9ad, #f2b53c);
+  box-shadow: 0 0 9px rgba(255, 205, 110, .75);
+}
+.lz-sign {
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 3;
+  background: #1f9d63; color: #fff; text-align: center; white-space: nowrap;
+  font-weight: 800; font-size: 13px; letter-spacing: 3px; line-height: 1.25;
+  padding: 5px 14px; border-radius: 5px; box-shadow: 0 5px 12px rgba(16, 110, 70, .4);
+}
+.lz-sign small { display: block; font-size: 8px; letter-spacing: 1.6px; opacity: .88; font-weight: 600; }
+
+/* 穿楼轨道层（楼体中部开口） */
+.lz-gap {
+  position: absolute; left: 0; right: 0; top: var(--rail-y);
+  transform: translateY(-50%); height: var(--gap-h); z-index: 2;
+  background: linear-gradient(180deg, #39414e 0%, #20262f 55%, #2c333e 100%);
+  box-shadow: inset 0 7px 12px rgba(0, 0, 0, .6), inset 0 -7px 12px rgba(0, 0, 0, .6);
+}
+.lz-gap-rail {
+  position: absolute; left: 0; right: 0; bottom: 8px; height: 5px; border-radius: 3px;
+  background: linear-gradient(180deg, #98a2ad, #565f6b);
+}
+
+/* 列车 */
+.lz-train {
+  position: absolute;
+  top: calc(var(--rail-y) + var(--rail-off) - 46px);
+  left: -190px;
+  width: 168px; height: 46px; z-index: 6;
+  animation: lzRun 13s linear infinite; will-change: left;
+}
+.lz-train__body {
+  position: relative; width: 100%; height: 100%; overflow: hidden;
+  border-radius: 13px 17px 8px 8px; border: 1px solid rgba(0, 0, 0, .08);
+  background: linear-gradient(180deg, #fcfefe 0%, #dde8eb 100%);
+  box-shadow: 0 9px 15px rgba(20, 40, 50, .3);
+}
+.lz-train__stripe { position: absolute; left: 0; right: 0; bottom: 7px; height: 7px; background: linear-gradient(90deg, #178a55, #35c984); }
+.lz-train__wins { position: absolute; top: 8px; left: 10px; display: flex; gap: 4px; }
+.lz-train__wins i { width: 14px; height: 12px; border-radius: 3px; background: linear-gradient(160deg, #3a5875, #1c2e42); }
+.lz-train__face {
+  position: absolute; right: 0; top: 0; bottom: 0; width: 28px;
+  border-radius: 0 17px 8px 0; background: linear-gradient(180deg, #eef7f4, #c9ddd8);
+}
+.lz-train__face i { position: absolute; top: 9px; right: 6px; width: 15px; height: 12px; border-radius: 3px; background: #22384c; }
+@keyframes lzRun {
+  0%   { left: -190px; }
+  9%   { left: -190px; }
+  86%  { left: calc(100% + 24px); }
+  100% { left: calc(100% + 24px); }
+}
+.lz-scene.is-paused .lz-train,
+.lz-scene.is-paused .lz-cloud { animation-play-state: paused; }
+
+/* 观景平台与人群 */
+.lz-deck {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 54px; z-index: 5;
+  background: linear-gradient(180deg, #5d6775, #38404c);
+}
+.lz-deck__rail {
+  position: absolute; left: 0; right: 0; top: 0; height: 13px;
+  border-top: 4px solid #dde3ea;
+  background: repeating-linear-gradient(90deg, transparent 0 22px, rgba(255, 255, 255, .55) 22px 25px);
+}
+.lz-crowd {
+  position: absolute; left: 0; right: 0; bottom: 12px;
+  display: flex; justify-content: center; align-items: flex-end;
+  gap: clamp(3px, 1.1vw, 13px);
+}
+.lz-person { position: relative; display: inline-block; width: 14px; height: 29px; }
+.lz-person::before {
+  content: ""; position: absolute; top: 0; left: 3px; width: 8px; height: 8px;
+  border-radius: 50%; background: #20303f;
+}
+.lz-person::after {
+  content: ""; position: absolute; left: 1px; bottom: 0; width: 12px; height: 19px;
+  border-radius: 6px 6px 2px 2px; background: var(--c, #2f6fed);
+}
+.lz-person b {
+  display: none; position: absolute; top: 1px; right: -5px; width: 6px; height: 9px;
+  border-radius: 1.5px; background: #101820; border: 1px solid rgba(255, 255, 255, .35);
+}
+.lz-person.is-phone b { display: block; }
+
+/* 拍照闪光与角标 */
+.lz-flash {
+  position: absolute; inset: 0; z-index: 20; background: #fff;
+  opacity: 0; pointer-events: none;
+}
+.lz-flash.fire { animation: lzFlash .55s ease; }
+@keyframes lzFlash { 0% { opacity: 0; } 12% { opacity: .9; } 100% { opacity: 0; } }
+.lz-badge {
+  position: absolute; left: 16px; top: 14px; z-index: 10;
+  background: rgba(13, 24, 38, .62); color: #fff; backdrop-filter: blur(6px);
+  font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px;
+}
+
+/* 控制条 */
+.lz-controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  padding: 18px 22px; background: #fff; border-top: 1px solid var(--line, #e7edf1);
+}
+.lz-controls .btn { min-width: 132px; }
+.lz-count { font-weight: 800; color: var(--red, #d83a34); font-size: 15px; }
+.lz-tip { margin-left: auto; color: var(--muted, #7a8794); font-size: 13px; }
+
+/* 实拍图 */
+.lz-photos {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 26px;
+}
+.lz-photos figure {
+  margin: 0; background: #fff; border-radius: 14px; overflow: hidden;
+  box-shadow: 0 12px 28px rgba(31, 74, 99, .12);
+  border: 1px solid rgba(31, 74, 99, .07);
+}
+.lz-photos img {
+  width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
+  transition: transform .55s ease;
+}
+.lz-photos figure:hover img { transform: scale(1.07); }
+.lz-photos figcaption {
+  padding: 11px 10px; text-align: center; font-size: 13.5px; font-weight: 700; color: #2b3a48;
+}
+
+@media (max-width: 900px) {
+  .lz-photos { grid-template-columns: repeat(2, 1fr); }
+  .lz-tip { margin-left: 0; width: 100%; }
+}
+@media (max-width: 640px) {
+  .lz-scene { --gap-h: 48px; --rail-off: 11px; height: 320px; }
+  .lz-building { width: 208px; }
+  .lz-train { transform: scale(.82); transform-origin: left bottom; }
+  .lz-sign { font-size: 11px; letter-spacing: 2px; }
+  .lz-controls { padding: 16px; }
+  .lz-controls .btn { flex: 1; min-width: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lz-train, .lz-cloud { animation: none; }
+  .lz-train { left: 50%; }
+}
